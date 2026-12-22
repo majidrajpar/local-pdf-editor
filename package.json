@@ -1,0 +1,14 @@
+{
+  "name": "local-pdf-editor",
+  "version": "1.0.0",
+  "description": "100% offline, browser-based PDF editor powered by pdf-lib and pdfjs-dist.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.0.379"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local PDF Editor</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "pdf-lib": "./node_modules/pdf-lib/dist/pdf-lib.esm.js",
+        "pdfjs-dist": "./node_modules/pdfjs-dist/build/pdf.mjs"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-group">
+      <label class="btn btn-primary">
+        Open PDF
+        <input id="fileInput" type="file" accept="application/pdf" hidden />
+      </label>
+      <button id="exportBtn" class="btn btn-accent" disabled>Export Edited PDF</button>
+    </div>
+
+    <div class="toolbar-group">
+      <button id="prevPageBtn" class="btn" disabled>Prev</button>
+      <span id="pageIndicator" class="indicator">No PDF loaded</span>
+      <button id="nextPageBtn" class="btn" disabled>Next</button>
+    </div>
+
+    <div class="toolbar-group">
+      <button id="rotateBtn" class="btn" disabled>Rotate 90°</button>
+      <button id="moveUpBtn" class="btn" disabled>Move Up</button>
+      <button id="moveDownBtn" class="btn" disabled>Move Down</button>
+      <button id="deletePageBtn" class="btn btn-danger" disabled>Delete Page</button>
+    </div>
+
+    <div class="toolbar-group">
+      <label for="toolMode">Mode:</label>
+      <select id="toolMode" disabled>
+        <option value="view">Select / View</option>
+        <option value="text">Add Text</option>
+        <option value="redact">Redact Box</option>
+        <option value="signature">Draw Signature</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div id="canvasContainer" class="canvas-container">
+      <canvas id="pdfCanvas"></canvas>
+      <canvas id="overlayCanvas"></canvas>
+    </div>
+  </main>
+
+  <dialog id="textDialog" class="modal">
+    <form method="dialog" id="textForm">
+      <h3>Add Text Overlay</h3>
+      <label>
+        Text:
+        <input id="textInput" type="text" required placeholder="Enter text..." />
+      </label>
+      <label>
+        Font Size:
+        <input id="textSize" type="number" value="16" min="6" max="120" />
+      </label>
+      <label>
+        Color:
+        <input id="textColor" type="color" value="#000000" />
+      </label>
+      <div class="modal-actions">
+        <button type="button" id="cancelTextBtn" class="btn">Cancel</button>
+        <button type="submit" class="btn btn-primary">Add</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="sigDialog" class="modal">
+    <h3>Draw Signature</h3>
+    <canvas id="sigPad" width="400" height="160"></canvas>
+    <div class="modal-actions">
+      <button type="button" id="clearSigBtn" class="btn">Clear</button>
+      <button type="button" id="cancelSigBtn" class="btn">Cancel</button>
+      <button type="button" id="saveSigBtn" class="btn btn-primary">Place Signature</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
